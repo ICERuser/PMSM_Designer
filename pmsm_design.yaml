@@ -1,0 +1,57 @@
+motor_name: pmsm_3kw_1500rpm_8p48s
+topology: surface_pm_internal_rotor
+specifications:
+  rated_power_W: 3000.0
+  rated_speed_rpm: 1500.0
+  dc_bus_voltage_V: 400.0
+  voltage_utilization: 0.9
+  poles: 8
+  slots_per_pole_per_phase: 2
+  parallel_branches: 1
+materials:
+  magnet_remanence_T: 1.2
+  magnet_rel_permeability: 1.0
+  iron_bh_mode: nonlinear
+  iron_bh_law_type: 3
+  iron_linear_mur: 1000.0
+  copper_conductivity_S_m: 58000000.0
+  stacking_factor: 0.95
+loading_targets:
+  airgap_flux_density_T: 0.85
+  electric_loading_A_m: 32000.0
+  tooth_flux_density_T: 1.5
+  stator_yoke_flux_density_T: 1.3
+  rotor_yoke_flux_density_T: 1.3
+  current_density_A_mm2: 5.5
+  slot_fill_factor: 0.45
+geometry:
+  aspect_ratio_L_over_D: 0.75
+  airgap_mm: 0.8
+  magnet_pole_arc_ratio: 0.83
+  slot_opening_width_mm: 1.5
+  slot_opening_height_mm: 1.0
+  wedge_height_mm: 1.5
+  end_winding_factor: 1.5
+  stator_bore_diameter_mm: null
+  axial_length_mm: null
+  magnet_thickness_mm: null
+  stator_outer_diameter_mm: null
+  rotor_inner_diameter_mm: null
+  slot_depth_mm: null
+  tooth_width_mm: null
+  turns_per_coil: null
+fea_settings:
+  poles_in_model: 1
+  mesh_scale: 1.0
+  time_steps_per_elec_cycle: 36
+  verify_static: true
+  verify_no_load: true
+  verify_rated_load: true
+  verify_inductances: true
+verification_criteria:
+  torque_tolerance_pct: 10.0
+  back_emf_tolerance_pct: 10.0
+  max_torque_ripple_pct: 15.0
+  max_cogging_torque_pct: 5.0
+  max_iron_flux_density_T: 1.85
+  max_voltage_utilization: 1.0
